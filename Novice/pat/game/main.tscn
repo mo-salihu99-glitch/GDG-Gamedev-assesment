@@ -1,0 +1,27 @@
+[gd_scene load_steps=6 format=3 uid="uid://danoja01kdlwn"]
+
+[ext_resource type="Script" uid="uid://bnmd8gs80vrws" path="res://game/player.gd" id="1_xtpaf"]
+[ext_resource type="Texture2D" uid="uid://d2q6483pqya5e" path="res://sprites/square-32.png" id="2_emt18"]
+[ext_resource type="Script" uid="uid://bpwab660cylj5" path="res://game/enemy_spawner.gd" id="3_emt18"]
+[ext_resource type="PackedScene" uid="uid://djp1gwbvh6s02" path="res://game/enemy.tscn" id="4_vop5m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vop5m"]
+size = Vector2(30, 32)
+
+[node name="main" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="." groups=["player"]]
+position = Vector2(480, 610)
+collision_mask = 2
+script = ExtResource("1_xtpaf")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+texture = ExtResource("2_emt18")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_vop5m")
+
+[node name="enemy spawner" type="Node2D" parent="."]
+script = ExtResource("3_emt18")
+enemy_scene = ExtResource("4_vop5m")
